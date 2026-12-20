@@ -222,10 +222,9 @@ def auto_categorize(skills_dir, dry_run=False):
     
     if categorized_count > 0:
         print(f"\n📋 Sample changes:")
-        for skill in skills[:10]:
-            if skill['action'] == 'UPDATE':
-                print(f"   • {skill['id']}")
-                print(f"     {skill['current']} → {skill['new']}")
+        for skill in [s for s in skills if s['action'] == 'UPDATE'][:10]:
+            print(f"   • {skill['id']}")
+            print(f"     {skill['current']} → {skill['new']}")
     
     if dry_run:
         print(f"\n🔍 DRY RUN MODE - No changes made")
