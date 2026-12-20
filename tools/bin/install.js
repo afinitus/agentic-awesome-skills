@@ -634,12 +634,12 @@ function getInstallEntries(tempDir, selectors = buildInstallSelectors({}), reque
 }
 
 const AUDIT_PATTERNS = [
-  ["external-install", /\b(?:git\s+clone|npm\s+install|npx\s+|pip(?:3)?\s+install|brew\s+install|apt(?:-get)?\s+install|plugin\s+marketplace\s+add)\b/i],
-  ["network", /\b(?:curl|wget|Invoke-WebRequest|irm\s+https?:\/\/|fetch\s*\(|https?:\/\/)\b/i],
+  ["external-install", /\b(?:(?:git\s+clone|npm\s+install|pip(?:3)?\s+install|brew\s+install|apt(?:-get)?\s+install|plugin\s+marketplace\s+add)\b|npx\s+)/i],
+  ["network", /\b(?:(?:curl|wget|Invoke-WebRequest)\b|irm\s+https?:\/\/|fetch\s*\(|https?:\/\/)/i],
   ["credential", /\b(?:api[_ -]?key|access[_ -]?token|secret|password|private[_ -]?key|wallet|seed phrase)\b/i],
   ["filesystem-write", /\b(?:cp|mv|rm|chmod|chown|mkdir|git\s+reset|Set-Content|Add-Content|Remove-Item)\b/i],
   ["privileged", /\b(?:sudo|runas|administrator|systemctl|launchctl)\b/i],
-  ["destructive-or-irreversible", /\b(?:rm\s+-rf|git\s+reset\s+--hard|drop\s+(?:database|table)|broadcast(?:ing)?\s+(?:a\s+)?transaction|format\s+[A-Z]:)\b/i],
+  ["destructive-or-irreversible", /\b(?:(?:rm\s+-rf|git\s+reset\s+--hard|drop\s+(?:database|table)|broadcast(?:ing)?\s+(?:a\s+)?transaction)\b|format\s+[A-Z]:)/i],
 ];
 
 function listAuditFiles(rootDir) {
