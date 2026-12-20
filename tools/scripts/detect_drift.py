@@ -316,7 +316,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"⚙️  Building baseline from: {skills_dir}")
         current = build_current_entries(skills_dir)
         if args.skill:
-            current = {k: v for k, v in current.items() if k == args.skill}
+            # Refresh only the requested entry; keep the rest of the baseline.
+            refreshed = load_baseline(baseline_path)
+            refreshed.pop(args.skill, None)
+            refreshed.update({k: v for k, v in current.items() if k == args.skill})
+            current = refreshed
         save_baseline(baseline_path, current, version)
         print(f"✅ Baseline saved → {baseline_path}")
         print(f"   {len(current)} skills indexed.")
