@@ -326,7 +326,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"   {len(current)} skills indexed.")
         return 0
 
-    print(f"🔍 Checking drift against: {baseline_path}")
+    if not args.json:
+        print(f"🔍 Checking drift against: {baseline_path}")
     baseline = load_baseline(baseline_path)
 
     if not baseline:
