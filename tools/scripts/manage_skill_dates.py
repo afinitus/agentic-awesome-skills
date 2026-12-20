@@ -130,6 +130,9 @@ def list_skills():
                     continue
                 
                 date_added = metadata.get('date_added', 'N/A')
+                # Unquoted YAML dates load as datetime.date, quoted ones as str.
+                if hasattr(date_added, 'isoformat'):
+                    date_added = date_added.isoformat()
                 
                 if date_added == 'N/A':
                     skills_without_dates.append(skill_name)
@@ -139,7 +142,7 @@ def list_skills():
                 print(f"⚠️  Error reading {skill_path}: {str(e)}", file=sys.stderr)
     
     # Sort by date
-    skills_with_dates.sort(key=lambda x: x[1], reverse=True)
+    skills_with_dates.sort(key=lambda x: str(x[1]), reverse=True)
     
     print(f"\n📅 Skills with Date Added ({len(skills_with_dates)}):")
     print("=" * 60)
